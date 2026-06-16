@@ -36,7 +36,7 @@ local state = {
     locus_timer = nil,
 
     ---@type fun()
-    locus_cancel = nil
+    locus_cancel = nil,
 
 }
 
@@ -189,6 +189,7 @@ local function attach_term(buf)
     })
 end
 
+---@param buf number
 local function attach(buf)
     attach_highlights(buf)
     local buftype = vim.api.nvim_get_option_value('buftype', { buf = buf })
@@ -201,6 +202,9 @@ local function attach(buf)
         M.set_default_keymaps(buf)
     end
 
+    if config.on_register then
+        config.on_register(buf)
+    end
 end
 
 ---@param buf number
