@@ -93,6 +93,11 @@ require("bufix").setup({
     ---@type boolean
     want_buffer_keymaps = true,
 
+    --- Called once a buffer is registered. Use this to set buffer-local
+    --- keymaps
+    ---@type fun(bufnr: number)?
+    on_register = nil,
+
     --- How long to highlight the cursor after jumping. Set it to 0 to disable
     --- it.
     ---@type number in milliseconds
